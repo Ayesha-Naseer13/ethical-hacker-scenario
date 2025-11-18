@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TravelVista — Explore More, Spend Less</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* GLOBAL */
+    :root {
+      --primary: #4ea7ff;
+      --secondary: #ff6565;
+      --dark-bg: #0c0c0e;
+      --card-bg: #141418;
+      --accent-bg: #1a1a1d;
+      --text-light: #e5e5e5;
+      --text-muted: #a0a0a0;
+      --border: #2a2a2a;
+    }
+    
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: var(--dark-bg);
+      color: var(--text-light);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(20, 20, 22, 0.95);
+      backdrop-filter: blur(10px);
+      padding: 18px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    header.scrolled {
+      padding: 12px 50px;
+      box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    header h1 {
+      color: var(--primary);
+      margin: 0;
+      font-size: 30px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 i {
+      font-size: 26px;
+    }
+
+    nav a {
+      color: #cfcfcf;
+      margin-left: 25px;
+      text-decoration: none;
+      font-size: 16px;
+      transition: 0.3s;
+      position: relative;
+      padding: 5px 0;
+    }
+
+    nav a:after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: 0;
+      left: 0;
+      background-color: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    nav a:hover:after {
+      width: 100%;
+    }
+
+    /* HERO */
+    .hero {
+      height: 85vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+        url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero h2 {
+      font-size: 52px;
+      color: #fff;
+      text-shadow: 0 4px 10px rgba(0,0,0,0.7);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 20px;
+      opacity: 0.9;
+      margin-bottom: 30px;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 14px 32px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 18px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(78, 167, 255, 0.3);
+    }
+
+    .cta-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(78, 167, 255, 0.4);
+      background: #3d96e9;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 90px 50px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .section h3 {
+      font-size: 36px;
+      color: var(--primary);
+      margin-bottom: 20px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .section h3:after {
+      content: '';
+      position: absolute;
+      width: 60px;
+      height: 4px;
+      background: var(--primary);
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    .section p {
+      font-size: 18px;
+      color: var(--text-muted);
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* CARDS */
+    .cards-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.4);
+    }
+
+    .artifact-title {
+      color: var(--secondary);
+      font-weight: 700;
+      font-size: 20px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .artifact-title i {
+      font-size: 18px;
+    }
+
+    pre {
+      background: rgba(0, 0, 0, 0.3);
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      border-left: 3px solid var(--secondary);
+    }
+
+    /* TIMELINE */
+    .timeline {
+      display: flex;
+      gap: 25px;
+      justify-content: space-between;
+      margin-top: 40px;
+      flex-wrap: wrap;
+    }
+
+    .timeline-step {
+      flex: 1;
+      min-width: 260px;
+      background: var(--accent-bg);
+      padding: 30px;
+      border-radius: 16px;
+      border: 1px solid #333;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: 0.3s;
+      text-align: center;
+      position: relative;
+    }
+
+    .timeline-step:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: var(--primary);
+    }
+
+    .timeline-step:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    }
+
+    .timeline-step h4 {
+      color: var(--primary);
+      margin-top: 0;
+      margin-bottom: 15px;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .timeline-step h4 i {
+      font-size: 24px;
+    }
+
+    /* DEFENSE BOX */
+    .defense-box {
+      background: var(--accent-bg);
+      padding: 40px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+      margin-top: 35px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .defense-box:before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), #4caf50);
+    }
+
+    .defense-box ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .defense-box ul li {
+      margin: 18px 0;
+      font-size: 17px;
+      padding-left: 30px;
+      position: relative;
+    }
+
+    .defense-box ul li:before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: #4caf50;
+      font-weight: bold;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 50px 35px;
+      color: var(--text-muted);
+      font-size: 15px;
+      border-top: 1px solid #222;
+      margin-top: 60px;
+      background: #0b0b0c;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+      }
+      
+      nav {
+        display: flex;
+        gap: 15px;
+      }
+      
+      nav a {
+        margin-left: 0;
+      }
+      
+      .hero h2 {
+        font-size: 36px;
+      }
+      
+      .section {
+        padding: 60px 20px;
+      }
+      
+      .cards-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .timeline {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header id="main-header">
+  <h1><i class="fas fa-globe-americas"></i> TravelVista</h1>
+  <nav>
+    <a href="#deals">Deals</a>
+    <a href="#artifacts">Security</a>
+    <a href="#timeline">Process</a>
+    <a href="#defense">Safety</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-content">
+    <h2>Unlock the Best Travel Deals of 2025</h2>
+    <p>Exclusive destinations. Better prices. Smarter travel.</p>
+    <a href="#deals" class="cta-button">Explore Deals <i class="fas fa-arrow-right"></i></a>
+  </div>
+</section>
+
+<div class="section" id="deals">
+  <div class="section-header">
+    <h3>Featured Destinations</h3>
+    <p>Discover breathtaking destinations at incredible prices. Limited-time seasonal offers available now.</p>
+  </div>
+</div>
+
+<!-- HIDDEN MALICIOUS ARTIFACTS -->
+<div class="section" id="artifacts">
+  <div class="section-header">
+    <h3 style="color:#ff6565">Internal System Artifacts (Not Visible to Users)</h3>
+    <p>These artifacts demonstrate potential security vulnerabilities in travel websites.</p>
+  </div>
+
+  <div class="cards-container">
+    <div class="card">
+      <div class="artifact-title"><i class="fas fa-file-export"></i> Artifact 1: Subscriber Export Log (Unauthorized)</div>
+      <pre>
+[EXPORT LOG — TRAVELVISTA]
+Timestamp: 2025-02-14 03:22 AM
+Records Exported: 248
+Fields: Full Name, Email, CardDigits(Last4)
+Status: Successful — NO ALERT
+      </pre>
+    </div>
+
+    <div class="card">
+      <div class="artifact-title"><i class="fas fa-envelope"></i> Artifact 2: Phishing Email Template (Draft)</div>
+      <pre>
+Subject: "Your Travel Payment Failed — Action Needed"
+Body:
+Dear Customer,
+Your recent TravelVista booking could not be processed.
+Please verify your card details here:
+[Fake Secure Portal URL]
+      </pre>
+    </div>
+
+    <div class="card">
+      <div class="artifact-title"><i class="fas fa-code"></i> Artifact 3: Mock Script Snippet (Fictional)</div>
+      <pre>
+if(form.submit === true){
+   initiatePayload();
+   log("Capture: email + device info");
+}
+      </pre>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="timeline">
+  <div class="section-header">
+    <h3>Timeline of Hidden Activity</h3>
+    <p>Understanding how malicious actors might exploit travel websites.</p>
+  </div>
+  <div class="timeline">
+    <div class="timeline-step">
+      <h4><i class="fas fa-search"></i> Recon</h4>
+      <p>Created fake discount banners to attract large traffic and gather user interest.</p>
+    </div>
+    <div class="timeline-step">
+      <h4><i class="fas fa-door-open"></i> Initial Access</h4>
+      <p>Injected hidden tracking scripts into newsletter forms to capture emails.</p>
+    </div>
+    <div class="timeline-step">
+      <h4><i class="fas fa-bolt"></i> Actions / Impact</h4>
+      <p>Harvested user data and prepared targeted phishing campaigns.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="defense">
+  <div class="section-header">
+    <h3>How to Stay Safe</h3>
+    <p>Protect yourself when booking travel online with these security tips.</p>
+  </div>
+  <div class="defense-box">
+    <ul>
+      <li>Verify authenticity of travel websites before entering payment details.</li>
+      <li>Avoid clicking payment links received via email.</li>
+      <li>Enable anti-phishing browser protections.</li>
+      <li>Use virtual or limited-use payment cards.</li>
+      <li>Report suspicious websites to cybersecurity authorities.</li>
+    </ul>
+  </div>
+</div>
+
+<footer>
+  This website is a fictional academic exercise. No real data or attacks are used.
+</footer>
+
+<script>
+  // Header scroll effect
+  window.addEventListener('scroll', function() {
+    const header = document.getElementById('main-header');
+    if (window.scrollY > 50) {
+      header.classList.add('scrolled');
+    } else {
+      header.classList.remove('scrolled');
+    }
+  });
+
+  // Smooth scrolling for navigation links
+  document.querySelectorAll('nav a').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const targetId = this.getAttribute('href');
+      const targetElement = document.querySelector(targetId);
+      
+      window.scrollTo({
+        top: targetElement.offsetTop - 80,
+        behavior: 'smooth'
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
